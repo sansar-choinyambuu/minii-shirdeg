@@ -70,7 +70,7 @@ svg{display:block;overflow:visible}
 #more svg{width:clamp(58px,17vw,78px);flex:none}
 #more #mixB{background:#fff8e8}
 #more button[disabled]{opacity:.45;cursor:default}
-#more #grown{grid-column:1/-1;min-height:52px;justify-content:center;background:rgba(18,40,24,.42);color:#fff;font-size:17px;font-weight:700;padding:8px 14px;box-shadow:none}
+#more #grown,#more #resetB{min-height:52px;justify-content:center;background:rgba(18,40,24,.42);color:#fff;font-size:17px;line-height:1.2;font-weight:700;padding:8px 12px;text-align:center;box-shadow:none}#more #resetB svg{width:24px}
 #note{width:min(100% - 20px,1080px);margin:22px auto 0;padding:16px 18px;border-radius:20px;background:var(--paper);color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;box-shadow:0 6px 0 rgba(20,30,20,.3)}
 #note p{margin:0;flex:1 1 230px}#note strong{display:block;font-weight:800;font-size:18px}
 .btn{min-height:48px;padding:10px 20px 11px;border-radius:14px;background:#d63d2e;color:#fff;font-weight:700;box-shadow:0 4px 0 #8f211a}
@@ -78,12 +78,12 @@ svg{display:block;overflow:visible}
 .btn.alt{background:#2467a8;box-shadow:0 4px 0 #15426f}
 :root[data-theme=dark] #note,:root[data-theme=dark] dialog{--ink:#fff3dc}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #note,:root:not([data-theme=light]) dialog{--ink:#fff3dc}}
-@media(min-width:760px){.rug{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px;padding:12px 10px 24px}.cell b{font-size:17px}#more{grid-template-columns:1fr 1fr auto}#more #grown{grid-column:auto;min-height:92px;padding:8px 22px}#more button{justify-content:center}}
+@media(min-width:760px){.rug{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px;padding:12px 10px 24px}.cell b{font-size:17px}#more{grid-template-columns:1fr 1fr auto auto}#more #grown,#more #resetB{min-height:92px;padding:8px 22px}#more button{justify-content:center}}
 </style>
 <main id="home">
   <header id="top"><svg id="land" aria-hidden="true"></svg><h1 aria-label="Миний ширдэг"><svg viewBox="0 0 470 222" aria-hidden="true"><g class="w" font-family="Rubik,sans-serif" font-weight="900" font-size="112" fill="#fffaf0" stroke="#d63d2e" style="stroke-width:5;stroke-dasharray:2.2 7.6"><text x="4" y="92" textLength="352" lengthAdjust="spacingAndGlyphs">Миний</text><text x="4" y="198" textLength="452" lengthAdjust="spacingAndGlyphs">ширдэг</text></g></svg></h1><div id="hi" aria-hidden="true"></div></header>
   <section class="rug" id="rug"></section>
-  <nav id="more"><button id="raceB"></button><button id="mixB"></button><button id="grown"></button></nav>
+  <nav id="more"><button id="raceB"></button><button id="mixB"></button><button id="grown"></button><button id="resetB"></button></nav>
   <aside id="note" hidden></aside>
   <h2 class="sign">Өдөр тутам</h2>
   <section class="rug two" id="rug2"></section>
@@ -168,6 +168,7 @@ dialog section{padding:20px 18px 4px}dialog p{margin:0 0 12px;max-width:60ch}
 .st{display:flex;gap:3px}.st u{width:12px;height:6px;border-radius:3px;background:var(--line)}.st u.on{background:#46a14c}
 .wl button{width:46px;height:46px;border-radius:50%;background:#d63d2e;display:grid;place-items:center}.wl button svg{width:20px}.wl button.has{background:#2467a8}.wl .btns{display:flex;gap:6px}
 #last{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:26px 18px 38px}#last claude-share{--claude-background:#2467a8;--claude-color:#fff;--claude-radius:14px;--claude-height:48px}
+#reset{height:fit-content;width:min(100% - 32px,430px);margin:auto;border-radius:26px;padding:20px 22px 26px;text-align:center}#reset>svg{width:92px;margin:0 auto 10px}#reset h2{white-space:normal;font-size:24px;margin-bottom:8px}#reset p{margin:0 auto 18px}#reset .row{flex-direction:column;margin:0}.btn.gold{background:#f6c445;color:#2a2140;box-shadow:0 4px 0 #b88a1c}
 #rec{background:#a32a5e;color:#fff;text-align:center;-webkit-user-select:none;user-select:none}#rec>div{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:12px 16px 26px;gap:10px}
 #rec .tophead{display:flex;align-items:center;gap:12px;font-weight:700}#rec .tophead span{flex:1;text-align:left;font-size:18px}
 #rec .mid{display:grid;align-content:center;justify-items:center;gap:4px}#rec .mid svg{width:min(44vw,30vh,220px)}
@@ -177,13 +178,14 @@ dialog section{padding:20px 18px 4px}dialog p{margin:0 0 12px;max-width:60ch}
 #rec .row{justify-content:center;margin:0}#rec .row button[disabled]{opacity:.35}#rec .row button{min-height:50px;padding:0 22px;border-radius:14px;background:rgba(255,255,255,.2);font-weight:700}
 </style>
 <dialog id="panel" lang="en"></dialog>
+<dialog id="reset" lang="en"></dialog>
 <dialog id="rec" lang="en"><div><div class="tophead"><span id="rno"></span><button class="x" id="rx"></button></div><div class="mid" id="rmid"></div><div><div id="ring"></div><div id="rst" role="status"></div></div><div class="row"><button id="rag"></button><button id="rsk"></button></div></div></dialog>
 
-<script src="art.js"></script>
-<script src="art-days.js"></script>
-<script src="words.js"></script>
-<script src="voice.js"></script>
-<script src="game.js"></script>
+<script src="art.js?v=e1e67f91"></script>
+<script src="art-days.js?v=4e4c2af7"></script>
+<script src="words.js?v=1006fb0d"></script>
+<script src="voice.js?v=36246415"></script>
+<script src="game.js?v=a2da28c1"></script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === '127.0.0.1') navigator.serviceWorker.register('sw.js').catch(() => { });</script>
 </body>
 </html>

@@ -26,7 +26,7 @@
       memoP: 'Start a voice memo on your phone, come back here and read this list in order, with a short pause after each line. Then choose the file. On an iPhone, first put it in Files: Share, then Save to Files.', memoF: 'Choose the voice memo',
       memoBad: (a, b) => `Found ${a} words, but the list has ${b}. Leave a longer pause after each line and try again.`, memoOk: n => `${n} words saved. Tap the blue buttons below to check them.`, memoErr: 'This file could not be read. A voice memo (.m4a), MP3 or WAV works.', memoWait: 'Cutting the memo into words …',
       noMic: 'No microphone here. The Claude phone app does not offer one: open the game in a browser, for example on a laptop, or use a voice memo.', again: 'Allow the microphone, then tap “Start recording” once more.',
-      all: 'All words', phrases: 'Phrases', play: 'Play', rec: 'Record', redo: 'Record again', reset: 'Start the rug again', reset2: 'Tap again to unpick every picture', noSave: 'This recording could not be saved.',
+      all: 'All words', phrases: 'Phrases', play: 'Play', rec: 'Record', redo: 'Record again', reset: 'Start again', resetQ: 'Start the game again?', resetP: 'All sewn pieces come off the pictures. Your recordings stay.', resetN: 'Keep playing', resetD: 'The rug is empty again', resetB: 'Bring the old rug back', resetU: 'You can bring back the last rug, with everything that was sewn on it.', noSave: 'This recording could not be saved.',
       say: 'Say it now', got: 'Got it', prev: 'Previous', skip: 'Skip', raceN: 'Shagai race', mixN: 'Mixed round', need: 'Sew four words first',
       voice1O: 'Record each word once; a word takes about five seconds. The recordings stay on this device and are sent to nobody.',
       noMicO: 'The microphone is not available. If you opened the link inside Messenger or Facebook, open it in Safari or Chrome. Or use a voice memo.',
@@ -42,7 +42,7 @@
       memoP: 'Starte auf dem Handy eine Sprachmemo, komm hierher zurück und lies die Liste der Reihe nach vor, mit einer kurzen Pause nach jeder Zeile. Wähle danach die Datei. Auf dem iPhone zuerst in Dateien ablegen: Teilen, dann In Dateien sichern.', memoF: 'Sprachmemo wählen',
       memoBad: (a, b) => `${a} Wörter gefunden, die Liste hat aber ${b}. Mach nach jeder Zeile eine längere Pause und versuch es nochmals.`, memoOk: n => `${n} Wörter gespeichert. Mit den blauen Knöpfen unten kannst du sie prüfen.`, memoErr: 'Diese Datei liess sich nicht lesen. Es gehen Sprachmemos (.m4a), MP3 und WAV.', memoWait: 'Die Memo wird in Wörter geschnitten …',
       noMic: 'Hier gibt es kein Mikrofon. Die Claude-App auf dem Handy bietet keines an: Öffne das Spiel im Browser, zum Beispiel am Laptop, oder verwende eine Sprachmemo.', again: 'Erlaube das Mikrofon und tippe dann nochmals auf «Aufnahme starten».',
-      all: 'Alle Wörter', phrases: 'Sätze', play: 'Abspielen', rec: 'Aufnehmen', redo: 'Neu aufnehmen', reset: 'Teppich neu beginnen', reset2: 'Nochmals tippen, um alle Bilder aufzutrennen', noSave: 'Diese Aufnahme liess sich nicht speichern.',
+      all: 'Alle Wörter', phrases: 'Sätze', play: 'Abspielen', rec: 'Aufnehmen', redo: 'Neu aufnehmen', reset: 'Neu beginnen', resetQ: 'Das Spiel neu beginnen?', resetP: 'Alle angenähten Teile kommen von den Bildern weg. Deine Aufnahmen bleiben.', resetN: 'Weiterspielen', resetD: 'Der Teppich ist wieder leer', resetB: 'Alten Teppich zurückholen', resetU: 'Du kannst den letzten Teppich zurückholen, mit allem, was angenäht war.', noSave: 'Diese Aufnahme liess sich nicht speichern.',
       say: 'Jetzt sprechen', got: 'Gespeichert', prev: 'Zurück', skip: 'Überspringen', raceN: 'Schagai-Rennen', mixN: 'Gemischte Runde', need: 'Zuerst vier Wörter annähen',
       voice1O: 'Jedes Wort einmal aufnehmen, das dauert etwa fünf Sekunden pro Wort. Die Aufnahmen bleiben auf diesem Gerät und werden an niemanden geschickt.',
       noMicO: 'Das Mikrofon ist nicht verfügbar. Falls du den Link in Messenger oder Facebook geöffnet hast, öffne ihn in Safari oder Chrome. Oder verwende eine Sprachmemo.',
@@ -58,7 +58,7 @@
       memoP: 'Утасныхаа дуу бичигчийг асаагаад энд буцаж ирээрэй. Доорх жагсаалтыг дарааллаар нь, мөр бүрийн дараа түр завсарлан уншаад файлаа сонгоорой. iPhone дээр бол бичлэгээ эхлээд Files апп-д хадгална.', memoF: 'Дуу бичлэгээ сонгох',
       memoBad: (a, b) => `${a} үг олдсон боловч жагсаалтад ${b} үг байна. Мөр бүрийн дараа арай удаан завсарлаад дахин оролдоорой.`, memoOk: n => `${n} үг хадгалагдлаа. Доорх цэнхэр товчоор сонсож шалгаарай.`, memoErr: 'Энэ файлыг уншиж чадсангүй. Утасны дуу бичлэг (.m4a), MP3 эсвэл WAV файл тохирно.', memoWait: 'Бичлэгийг үг үгээр нь салгаж байна …',
       noMic: 'Энд микрофон ашиглах боломжгүй. Claude апп утсан дээр микрофон өгдөггүй тул тоглоомоо хөтөч дээр, жишээ нь зөөврийн компьютер дээр нээгээрэй. Эсвэл дуу бичлэгийн файл ашиглаарай.', again: 'Микрофоныг зөвшөөрөөд «Бичиж эхлэх» товчийг дахин дараарай.',
-      all: 'Бүх үг', phrases: 'Хэллэгүүд', play: 'Тоглуулах', rec: 'Бичих', redo: 'Дахин бичих', reset: 'Ширдгээ шинээр эхлэх', reset2: 'Бүх зургийг задлах бол дахин дараарай', noSave: 'Бичлэгийг хадгалж чадсангүй.',
+      all: 'Бүх үг', phrases: 'Хэллэгүүд', play: 'Тоглуулах', rec: 'Бичих', redo: 'Дахин бичих', reset: 'Шинээр эхлэх', resetQ: 'Тоглоомыг шинээр эхлэх үү?', resetP: 'Оёсон бүх зураг задарна. Бичсэн хоолой хэвээр үлдэнэ.', resetN: 'Үргэлжлүүлэн тоглох', resetD: 'Ширдэг дахин хоосон боллоо', resetB: 'Өмнөх ширдгээ буцаах', resetU: 'Өмнөх ширдгээ оёсон бүх зурагтай нь буцааж болно.', noSave: 'Бичлэгийг хадгалж чадсангүй.',
       say: 'Одоо хэлээрэй', got: 'Хадгаллаа', prev: 'Өмнөх', skip: 'Алгасах', raceN: 'Шагайн уралдаан', mixN: 'Холимог тойрог', need: 'Эхлээд дөрвөн үг оёорой',
       voice1O: 'Үг бүрийг нэг удаа бичнэ, нэг үгэнд таван секунд орчим орно. Бичлэг зөвхөн энэ төхөөрөмж дээр хадгалагдана, өөр хэнд ч очихгүй.',
       noMicO: 'Микрофон ашиглах боломжгүй байна. Холбоосыг Messenger эсвэл Facebook дотор нээсэн бол Safari эсвэл Chrome дээр нээгээрэй. Эсвэл дуу бичлэгийн файл ашиглаарай.',
@@ -108,6 +108,14 @@
       if (!s.metadata.fromCache) { store.sure = true; if (store.dirty) push(); }
       if (!$('#home').hidden) rug();
     }, () => { });
+  }
+  /* Starting again takes the pieces off but keeps them in S.old, so that a rug lost by a stray tap can come back. */
+  const sewn = w => Object.values(w || {}).filter(r => r.n).length;
+  function unpick() { S = { e: Date.now(), w: {}, old: sewn(S.w) ? S.w : S.old || {} }; save(); }
+  function bringBack() {
+    const w = { ...S.old };
+    for (const [k, b] of Object.entries(S.w)) { const a = w[k]; w[k] = !a || b.r + b.x > a.r + a.x ? { ...b, n: b.n || a?.n || 0 } : { ...a, n: a.n || b.n || 0 }; }
+    S = { e: Date.now(), w }; save();
   }
   const score = (k, ok) => { const r = { ...rec(k) }; r[ok ? 'r' : 'x']++; r.t = Date.now(); S.w[k] = r; save(); };
 
@@ -405,7 +413,8 @@
     const few = known().length < 4;
     $('#raceB').innerHTML = svg(A.pouch) + '<span>Шагай</span>'; $('#raceB').setAttribute('aria-label', t('raceN'));
     $('#mixB').innerHTML = svg(marmot({ happy: 1 }), '20 0 160 206') + '<span>Тоглоё!</span>'; $('#mixB').disabled = few; $('#mixB').setAttribute('aria-label', few ? `${t('mixN')}: ${t('need')}` : t('mixN'));
-    $('#grown').textContent = t('grown'); $('#grown').lang = L;
+    $('#grown').textContent = t('grown'); $('#grown').lang = $('#resetB').lang = L;
+    $('#resetB').innerHTML = `${line('<path d="M12,16 A16,16 0 1,1 8,27 M11,5 L11,17 L23,17"/>')}<span>${t('reset')}</span>`; $('#resetB').disabled = !sewn(S.w) && !sewn(S.old);
     remind();
     $('#back').setAttribute('aria-label', t('back'));
   }
@@ -427,6 +436,20 @@
   $('#top').addEventListener('click', () => { if (Voice.has('uu')) Voice.say(phrase('uu')); else Voice.sfx.pop(2); move($('#hi'), [{ transform: 'none' }, { transform: 'translateY(-14px)' }, { transform: 'none' }], { duration: 380 }); });
   $('#home').addEventListener('click', ev => { const c = ev.target.closest('[data-p]'); if (c) { Voice.sfx.tap(); start(() => play(PIC[c.dataset.p])); } });
   $('#raceB').onclick = () => start(race); $('#mixB').onclick = () => start(mix); $('#back').onclick = home;
+  function askReset(done) { // done = the pieces have just come off
+    const d = $('#reset'), full = sewn(S.w), old = sewn(S.old); d.lang = L;
+    d.innerHTML = `${svg(marmot(done ? { happy: 1 } : {}), '20 0 160 206')}<h2 tabindex="-1" autofocus>${t(done ? 'resetD' : 'resetQ')}</h2><p>${t(done || !full ? 'resetU' : 'resetP')}</p>
+      <div class="row"><button class="btn alt" data-r="no">${t('resetN')}</button>${full && !done ? `<button class="btn" data-r="yes">${t('reset')}</button>` : ''}${old ? `<button class="btn gold" data-r="old">${t('resetB')}</button>` : ''}</div>`;
+    if (!d.open) d.showModal();
+  }
+  $('#reset').addEventListener('click', ev => {
+    const r = ev.target.closest('[data-r]')?.dataset.r; if (!r) return;
+    if (r === 'yes') { unpick(); rug(); Voice.sfx.pop(1); return askReset(true); }
+    if (r === 'old') { bringBack(); Voice.sfx.good(); }
+    $('#reset').close();
+  });
+  $('#reset').addEventListener('close', () => { rug(); if ($('#panel').open) panel(); });
+  $('#resetB').onclick = () => askReset();
   $('#grown').onclick = () => panel(); $('#note').addEventListener('click', ev => { if (ev.target.id === 'noteB') { panel(); $('#vsec').scrollIntoView(); } });
   for (const n of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(n, Voice.wake, { capture: true, passive: true });
 
@@ -458,7 +481,7 @@
       ${memoOpen ? `<div id="memoBox"><p>${t('memoP')}</p><ol lang="mn">${(missing().length ? missing() : everyWord).map(k => `<li>${full(k)}</li>`).join('')}</ol><label>${t('memoF')}<br><input type="file" id="memoF" accept="audio/*,.m4a,.mp3,.wav,.aac"></label></div>` : ''}</section>
       ${OWN ? `<section id="copy"><h3>${t('copy')}</h3><p>${t('copyP')}</p>${apple && !alone ? `<p>${t('ios')}</p>` : ''}<div class="row"><button class="btn" data-save ${have ? '' : 'disabled'}>${t('copyS')}</button><label class="btn alt" for="copyF">${t('copyL')}<input type="file" id="copyF" accept=".txt,text/plain,application/json"></label></div><p id="cmsg" role="status">${cmsg}</p>${dup ? `<div class="row"><button class="btn" data-in="all">${t('dupAll')}</button><button class="btn alt" data-in="new">${t('dupNew')}</button></div>` : ''}</section>` : ''}
       <section><h3>${t('all')}</h3><h4>${t('phrases')}</h4><ul class="wl">${GLUE.map(g => row(g[0])).join('')}</ul>${PICS.map(p => `<h4><span lang="mn">${p.t}</span><small>${gloss(p)}</small></h4><ul class="wl">${keys(p).map(row).join('')}</ul>`).join('')}</section>
-      <section id="last"><claude-share></claude-share><button class="btn" data-reset>${t('reset')}</button></section>`;
+      <section id="last"><claude-share></claude-share><button class="btn" data-reset ${sewn(S.w) || sewn(S.old) ? '' : 'disabled'}>${t('reset')}</button></section>`;
     if (!d.open) { begin(); d.showModal(); d.scrollTop = 0; } else d.scrollTop = y;
     d.querySelectorAll('.three b').forEach(squeeze);
   }
@@ -472,7 +495,7 @@
     else if ('save' in s) saveVoice();
     else if (s.in) takeIn(s.in === 'all' ? dup : Object.fromEntries(Object.entries(dup).filter(q => !Voice.has(q[0]))));
     else if ('memo' in s) { memoOpen = !memoOpen; msg = ''; panel(); }
-    else if ('reset' in s) { if (s.reset === 'sure') { S = { e: Date.now(), w: {} }; save(); panel(); } else { s.reset = 'sure'; b.textContent = t('reset2'); } }
+    else if ('reset' in s) askReset();
   });
   $('#panel').addEventListener('close', () => { msg = cmsg = ''; memoOpen = false; dup = null; Voice.hush(); if ($('#play').hidden) rug(); });
   $('#panel').addEventListener('change', async ev => {
