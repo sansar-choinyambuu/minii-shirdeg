@@ -139,7 +139,7 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="${ground}"/><g fill="none" stroke="#f6c445" stroke-width="2.200" stroke-linecap="square">` +
       [0, 90, 180, 270].map(a => `<g transform="rotate(${a} 30 30)"><g transform="translate(20 0)">${u}</g>${c}</g>`).join('') + '</g></svg>';
   };
-  for (const [v, ground] of [['--orn', '#b22d27'], ['--orn2', '#1d4f8f']]) document.documentElement.style.setProperty(v, `url("data:image/svg+xml,${encodeURIComponent(orn(ground))}")`);
+  for (const [v, ground] of [['--orn', '#b22d27'], ['--orn2', '#1d4f8f'], ['--orn3', '#5a2c78']]) document.documentElement.style.setProperty(v, `url("data:image/svg+xml,${encodeURIComponent(orn(ground))}")`);
   (() => { // woolly fibres laid over everything
     const c = document.createElement('canvas'), z = 260, g = c.getContext('2d'); c.width = c.height = z;
     if (!g) return;
@@ -403,10 +403,19 @@
     setTimeout(() => { f.textContent = ''; }, 3300);
   }
 
-  /* ---------- home: the rug ---------- */
+  /* ---------- home: the rugs. The one still being sewn lies on top; the full ones move below it ---------- */
+  const RUGS = [1, 2, 3], onRug = r => PICS.filter(p => (p.r || 1) === r);
+  let pile = '';
+  function stack() {
+    const full = r => onRug(r).every(p => keys(p).every(k => rec(k).n)), todo = RUGS.filter(r => !full(r)), now = todo.length ? [...todo, ...RUGS.filter(full)] : RUGS;
+    if (now.join() === pile) return false;
+    pile = now.join();
+    now.forEach((r, i) => { const s = $('#sign' + r), el = $('#rug' + r); if (i) $('#home').append(s, el); else $('#top').after(s, el); s.hidden = r === 1 && !i; s.classList.toggle('first', !i); el.classList.toggle('first', !i && r === 1); });
+    return true;
+  }
   function rug() {
-    const nx = PICS.find(p => keys(p).some(k => !rec(k).n));
-    for (const [id, r] of [['#rug', 1], ['#rug2', 2]]) $(id).innerHTML = PICS.filter(p => (p.r || 1) === r).map(p => {
+    const nx = PICS.find(p => keys(p).some(k => !rec(k).n)), moved = stack();
+    for (const r of RUGS) $('#rug' + r).innerHTML = onRug(r).map(p => {
       const n = keys(p).filter(k => rec(k).n).length;
       return `<button class="cell${p === nx ? ' next' : ''}${n === p.w.length ? ' full' : ''}" data-p="${p.id}" aria-label="${p.t}, ${gloss(p)}, ${n}/${p.w.length}">${svg(scene(p), '0 0 800 600', 'mini ' + (p.gap || ''))}<b>${p.t}</b></button>`;
     }).join('');
@@ -417,12 +426,13 @@
     $('#resetB').innerHTML = `${line('<path d="M12,16 A16,16 0 1,1 8,27 M11,5 L11,17 L23,17"/>')}<span>${t('reset')}</span>`; $('#resetB').disabled = !sewn(S.w) && !sewn(S.old);
     remind();
     $('#back').setAttribute('aria-label', t('back'));
+    return moved;
   }
   function remind() { // which words still wait for a voice
     const note = $('#note'), n = missing().length, some = n < everyWord.length; note.hidden = !n || (Voice.any() && !some); note.lang = L;
     note.innerHTML = `<p><strong>${some ? t('noteN')(n) : t('noteT')}</strong>${some ? t('noteQ') : t('noteP')}</p><button class="btn" id="noteB">${some ? t('rest') : t('noteB')}</button>`;
   }
-  function home() { begin(); cur = null; $('#play').hidden = true; $('#home').hidden = false; $('#fx').textContent = ''; rug(); scrollTo(0, homeY); }
+  function home() { begin(); cur = null; $('#play').hidden = true; $('#home').hidden = false; $('#fx').textContent = ''; if (rug()) homeY = 0; scrollTo(0, homeY); }
   function land() { // hills as wide as the screen: the strip of steppe is mirrored until it fills it
     const el = $('#land'), W0 = el.clientWidth, H0 = el.clientHeight; if (!W0) return;
     const vw = Math.max(620, 300 * W0 / H0), slim = vw < 760;
@@ -529,7 +539,7 @@
       const k = list[i], w = WORD[k];
       $('#rno').textContent = `${i + 1} / ${list.length}`; $('#rst').textContent = t('say'); ring.className = ''; $('#rag').disabled = !i;
       $('#rmid').innerHTML = `${svg(A[k] || (k === 'deel' ? A.ulaan : k === 'shagai' ? A.pouch : marmot({ talk: 1 })))}<b lang="mn">${esc(full(k))}</b><span>${esc(w.tr)} · ${esc(gloss(w))}</span>`; squeeze($('#rmid b'));
-      const got = await mike.listen();
+      const got = await mike.listen(several(k) ? .85 : .55); // people pause inside a sentence
       if (got === 'stop') break;
       if (got === 'skip') { i++; continue; }
       if (got === 'prev') { i = Math.max(0, i - 1); continue; }

@@ -182,7 +182,7 @@ const Voice = (() => {
     const C = self.AudioContext || self.webkitAudioContext, mc = new C();
     await mc.resume().catch(() => { });
     const SIZE = 2048, node = mc.createScriptProcessor(SIZE, 1, 1), from = mc.createMediaStreamSource(stream), sr = mc.sampleRate, dt = SIZE / sr;
-    let ring = [], cap = null, noise = .006, hot = 0, quiet = 0, top = 0, give = null;
+    let ring = [], cap = null, noise = .006, hot = 0, quiet = 0, top = 0, give = null, still = .55;
     node.onaudioprocess = ev => {
       const f = new Float32Array(ev.inputBuffer.getChannelData(0));
       let s = 0; for (const x of f) s += x * x;
@@ -196,7 +196,7 @@ const Voice = (() => {
       } else {
         cap.push(f); top = Math.max(top, v);
         quiet = v < Math.max(.007, noise * 2, top * .07) ? quiet + dt : 0;
-        if (quiet > .55 || cap.length * dt > 5) {
+        if (quiet > still || cap.length * dt > (still > .6 ? 7 : 5)) {
           const all = new Float32Array(cap.length * SIZE); cap.forEach((c, i) => all.set(c, i * SIZE));
           const done = give; give = null; done({ pcm: all, sr });
         }
@@ -205,7 +205,7 @@ const Voice = (() => {
     from.connect(node); node.connect(mc.destination);
     return {
       node, from,
-      listen: () => new Promise(r => { ring = []; cap = null; hot = 0; give = r; }),
+      listen: (pause = .55) => new Promise(r => { ring = []; cap = null; hot = 0; still = pause; give = r; }), // pause = seconds of quiet that end it
       stop: v => { const d = give; give = null; d?.(v); },
       close: () => { give = null; stream.getTracks().forEach(t => t.stop()); node.disconnect(); mc.close().catch(() => { }); session('playback'); wake(); }
     };

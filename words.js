@@ -1,5 +1,6 @@
 /* The vocabulary. To add a word: draw it in art.js under the same key, then add a line here.
    key, Mongolian, how to say it, German, English, x, y, size (its place in the 800 x 600 picture).
+   r = the rug it belongs to (1 if left out).
    A ninth value lists several places for one word, such as two hands: [x, y, size, mirrored, turn].
    tb = table colour, tl = tile colour, cmd = said just as it is, without a question around it. Ask people to do things in the polite form
    (-аарай, -ээрэй, -оорой, -өөрэй), never with the bare stem. vo = added to the keys of the recordings when a wording changes,
@@ -54,7 +55,33 @@ const PICS = [
     ['tsunh', 'цүнх', 'tsünkh', 'Tasche', 'bag', 140, 444, 1.16], ['haich', 'хайч', 'khaich', 'Schere', 'scissors', 400, 452, 1.02], ['tsaas', 'цаас', 'tsaas', 'Papier', 'paper', 664, 188, 1.04]] },
   { id: 'unaa', r: 2, t: 'Унаа', de: 'Unterwegs', en: 'Getting around', tb: '#3a4a86', tl: '#e6ecfa', w: [
     ['tramvai', 'трамвай', 'tramvai', 'Tram', 'tram', 566, 306, 1.18], ['mashin', 'машин', 'mashin', 'Auto', 'car', 672, 480, 1.08], ['ongots', 'онгоц', 'ongots', 'Flugzeug', 'plane', 506, 92, 1.02],
-    ['dugui', 'дугуй', 'dugui', 'Velo', 'bicycle', 410, 484, 1], ['avtobus', 'автобус', 'avtobus', 'Bus', 'bus', 146, 468, 1.24], ['galttereg', 'галт тэрэг', 'galt tereg', 'Zug', 'train', 176, 180, 1.06]] }
+    ['dugui', 'дугуй', 'dugui', 'Velo', 'bicycle', 410, 484, 1], ['avtobus', 'автобус', 'avtobus', 'Bus', 'bus', 146, 468, 1.24], ['galttereg', 'галт тэрэг', 'galt tereg', 'Zug', 'train', 176, 180, 1.06]] },
+  /* third rug: further on (r: 3) */
+  { id: 'zerleg', r: 3, t: 'Зэрлэг амьтад', de: 'Wilde Tiere', en: 'Wild animals', tb: '#3a6a3a', tl: '#e3f2c2', w: [
+    ['baavgai', 'баавгай', 'baavgai', 'Bär', 'bear', 652, 236, 1.2], ['chono', 'чоно', 'chono', 'Wolf', 'wolf', 124, 264, 1.1], ['uneg', 'үнэг', 'üneg', 'Fuchs', 'fox', 318, 456, 1.04],
+    ['buga', 'буга', 'buga', 'Hirsch', 'deer', 398, 230, 1.12], ['tuulai', 'туулай', 'tuulai', 'Hase', 'hare', 112, 492, .92], ['shuvuu', 'шувуу', 'shuvuu', 'Vogel', 'bird', 256, 92, .8],
+    ['zagas', 'загас', 'zagas', 'Fisch', 'fish', 682, 506, .94], ['zaraa', 'зараа', 'zaraa', 'Igel', 'hedgehog', 478, 518, .8]] },
+  { id: 'shinejil', r: 3, t: 'Шинэ жил', de: 'Neujahr', en: 'New Year', tb: '#2a4a8c', tl: '#dfeafa', w: [
+    ['gatsuur', 'гацуур', 'gatsuur', 'Tannenbaum', 'fir tree', 400, 238, 1.56], ['beleg', 'бэлэг', 'beleg', 'Geschenk', 'present', 398, 500, .84], ['ovgon', 'Өвлийн өвгөн', 'övliin övgön', 'Väterchen Frost', 'Father Winter', 142, 280, 1.26],
+    ['tsasanhun', 'цасан хүн', 'tsasan khün', 'Schneemann', 'snowman', 660, 284, 1.22], ['charga', 'чарга', 'charga', 'Schlitten', 'sledge', 150, 500, 1.06], ['teshuur', 'тэшүүр', 'teshüür', 'Schlittschuhe', 'ice skates', 652, 504, .94]] },
+  { id: 'jims', r: 3, t: 'Жимс, ногоо', de: 'Obst und Gemüse', en: 'Fruit and vegetables', tb: '#7a2f52', tl: '#fff0c9', w: [
+    ['luuvan', 'лууван', 'luuvan', 'Karotte', 'carrot', 133, 190, .98], ['looli', 'улаан лооль', 'ulaan looli', 'Tomate', 'tomato', 400, 194, .94], ['tarvas', 'тарвас', 'tarvas', 'Wassermelone', 'watermelon', 667, 188, 1],
+    ['guzeelzgene', 'гүзээлзгэнэ', 'güzeelzgene', 'Erdbeere', 'strawberry', 133, 460, .94], ['hemh', 'өргөст хэмх', 'örgöst khemkh', 'Gurke', 'cucumber', 400, 458, 1], ['toms', 'төмс', 'töms', 'Kartoffeln', 'potatoes', 667, 462, .96]] },
+  { id: 'galtogoo', r: 3, t: 'Гал тогоо', de: 'Küche', en: 'Kitchen', tb: '#1d6a72', tl: '#dff3f0', w: [
+    ['ayaga', 'аяга', 'ayaga', 'Tasse', 'cup', 142, 436, 1.04], ['tavag', 'таваг', 'tavag', 'Teller', 'plate', 138, 168, 1.02], ['halbaga', 'халбага', 'khalbaga', 'Löffel', 'spoon', 392, 150, 1.02, [[392, 150, 1.02, 0, 148]]],
+    ['seree', 'сэрээ', 'seree', 'Gabel', 'fork', 546, 150, 1.02, [[546, 150, 1.02, 0, 148]]], ['hutga', 'хутга', 'khutga', 'Messer', 'knife', 700, 150, 1.02, [[700, 150, 1.02, 0, 148]]], ['togoo', 'тогоо', 'togoo', 'Kochtopf', 'cooking pot', 520, 424, 1.36]] },
+  { id: 'tomjijig', r: 3, t: 'Том, жижиг', de: 'Gross und klein', en: 'Big and small', tb: '#8a4a12', tl: '#fff0d0', cmd: 1, w: [
+    ['tom', 'том', 'tom', 'gross', 'big', 133, 150, 1.14], ['jijig', 'жижиг', 'jijig', 'klein', 'small', 133, 452, 1.14], ['urt', 'урт', 'urt', 'lang', 'long', 400, 150, 1.16],
+    ['bogino', 'богино', 'bogino', 'kurz', 'short', 400, 452, 1.16], ['hurdan', 'хурдан', 'khurdan', 'schnell', 'fast', 672, 154, 1.14], ['udaan', 'удаан', 'udaan', 'langsam', 'slow', 667, 446, 1.1]] },
+  { id: 'haanabn', r: 3, t: 'Хаана байна?', de: 'Wo ist es?', en: 'Where is it?', tb: '#6a2f7d', tl: '#dff0ea', cmd: 1, w: [
+    ['deer', 'дээр', 'deer', 'auf', 'on top', 133, 176, 1.12], ['door', 'доор', 'door', 'unter', 'underneath', 400, 172, 1.1], ['dotor', 'дотор', 'dotor', 'in, drinnen', 'inside', 667, 176, 1.08],
+    ['hajuud', 'хажууд', 'khajuud', 'neben', 'beside', 133, 470, 1.12], ['ard', 'ард', 'ard', 'hinter', 'behind', 400, 464, 1.1], ['urd', 'урд', 'urd', 'vor', 'in front', 667, 464, 1.1]] },
+  { id: 'yuuhiij', r: 3, t: 'Юу хийж байна?', de: 'Was machen sie?', en: 'What are they doing?', tb: '#24568f', tl: '#fff1d6', cmd: 1, w: [
+    ['unshij', 'ээж ном уншиж байна', 'eej nom unshij baina', 'Mama liest ein Buch', 'Mum is reading a book', 141, 206, .98], ['hoolhij', 'аав хоол хийж байна', 'aav khool khiij baina', 'Papa kocht', 'Dad is cooking', 401, 204, .96], ['duulj', 'эгч дуулж байна', 'egch duulj baina', 'die grosse Schwester singt', 'big sister is singing', 663, 204, .96],
+    ['muur', 'муур сүү ууж байна', 'muur süü uuj baina', 'die Katze trinkt Milch', 'the cat is drinking milk', 140, 470, 1.06], ['ineej', 'дүү инээж байна', 'düü ineej baina', 'das kleine Geschwister lacht', 'the little one is laughing', 402, 470, 1.02], ['guij', 'нохой гүйж байна', 'nokhoi güij baina', 'der Hund rennt', 'the dog is running', 662, 478, 1.08]] },
+  { id: 'naadam', r: 3, t: 'Наадам', de: 'Naadam-Fest', en: 'Naadam festival', tb: '#8c2a24', tl: '#dff0fb', w: [
+    ['ger', 'гэр', 'ger', 'Jurte, Zuhause', 'yurt, home', 134, 226, 1.16], ['huur', 'морин хуур', 'morin khuur', 'Pferdekopfgeige', 'horsehead fiddle', 128, 472, 1.06], ['boh', 'бөх', 'bökh', 'Ringer', 'wrestler', 400, 420, 1.28],
+    ['numsum', 'нум сум', 'num sum', 'Pfeil und Bogen', 'bow and arrow', 668, 216, 1.02], ['huushuur', 'хуушуур', 'khuushuur', 'frittierte Teigtaschen', 'fried meat pasties', 668, 462, 1.02], ['dalbaa', 'далбаа', 'dalbaa', 'Fahne', 'flag', 412, 172, .96]] }
 ];
 /* Short phrases that the game glues to the words: "Морь" + "хаана байна?" */
 const GLUE = [
@@ -62,5 +89,6 @@ const GLUE = [
   ['zov', 'Зөв!', 'zöv!', 'richtig', 'right'], ['mash', 'Маш сайн!', 'mash sain!', 'sehr gut', 'very good'], ['bayar', 'Баяр хүргэе!', 'bayar khürgeye!', 'Gratuliere', 'congratulations'], ['dahiad', 'Дахиад!', 'dakhiad!', 'nochmals', 'again'], ['shagai', 'Шагай!', 'shagai!', 'Knöchelspiel', 'ankle bones']
 ];
 /* Pictures that look or mean nearly the same: never offered side by side in a mixed round. */
-const TWINS = [['unt', 'amraarai', 'or', 'mend'], ['tsas', 'huiten', 'daarch'], ['nartai', 'haluun', 'nar'], ['gutal', 'gutlaa', 'hol'], ['gar', 'garaa'], ['id', 'olsoj', 'buuz'], ['us', 'tsangaj', 'garaa'], ['sbu', 'emee', 'bayartai'], ['naashaa', 'eej', 'gui'],
-  ['bombog', 'togloomoo'], ['tsamts', 'huvtsaa'], ['bayarlaj', 'bayarlalaa', 'user'], ['galttereg', 'neg', 'hoyor', 'gurav', 'dorov', 'tav', 'zurgaa', 'doloo', 'naim', 'yos', 'arav'], ['ovdoj', 'uuchlaarai'], ['sar', 'od', 'amraarai'], ['suuh', 'sandal'], ['tsunh', 'bayartai']];
+const TWINS = [['unt', 'amraarai', 'or', 'mend'], ['tsas', 'huiten', 'daarch', 'tsasanhun'], ['nartai', 'haluun', 'nar'], ['gutal', 'gutlaa', 'hol', 'teshuur'], ['gar', 'garaa'], ['id', 'olsoj', 'buuz'], ['us', 'tsangaj', 'garaa'], ['sbu', 'emee', 'bayartai'], ['naashaa', 'eej', 'gui'],
+  ['bombog', 'togloomoo'], ['tsamts', 'huvtsaa'], ['bayarlaj', 'bayarlalaa', 'user'], ['galttereg', 'neg', 'hoyor', 'gurav', 'dorov', 'tav', 'zurgaa', 'doloo', 'naim', 'yos', 'arav'], ['ovdoj', 'uuchlaarai'], ['sar', 'od', 'amraarai'], ['suuh', 'sandal'], ['tsunh', 'bayartai'],
+  ['chono', 'nohoi', 'guij'], ['alim', 'looli'], ['gatsuur', 'mod'], ['beleg', 'bayarlalaa'], ['ovgon', 'ovoo'], ['hurdan', 'mori'], ['unshij', 'nom', 'eej'], ['hoolhij', 'aav', 'togoo'], ['duulj', 'egch'], ['ineej', 'duu', 'bayarlaj'], ['muur', 'suu']];

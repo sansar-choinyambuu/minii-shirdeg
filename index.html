@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Миний ширдэг</title>
-<meta name="description" content="Хүүхдэд зориулсан монгол үгийн тоглоом: 100 үг, хэллэгийг сонсож, олж, ширдэг дээр оёно. Үгсийг аав, ээж нь өөрийн хоолойгоор бичнэ.">
+<meta name="description" content="Хүүхдэд зориулсан монгол үгийн тоглоом: 150 үг, хэллэгийг сонсож, олж, ширдэг дээр оёно. Үгсийг аав, ээж нь өөрийн хоолойгоор бичнэ.">
 <meta property="og:title" content="Миний ширдэг">
-<meta property="og:description" content="Хүүхдэд зориулсан монгол үгийн тоглоом. 100 үг, хэллэгийг аав, ээж нь өөрийн хоолойгоор бичнэ.">
+<meta property="og:description" content="Хүүхдэд зориулсан монгол үгийн тоглоом. 150 үг, хэллэгийг аав, ээж нь өөрийн хоолойгоор бичнэ.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sansar-choinyambuu.github.io/minii-shirdeg/">
 <meta property="og:image" content="https://sansar-choinyambuu.github.io/minii-shirdeg/cover.jpg">
@@ -42,6 +42,7 @@ svg{display:block;overflow:visible}
 .ghost{opacity:var(--go)}.ghost *{fill:var(--gh);stroke:none}.ghost .k{fill:none;stroke:var(--gh)}.ghost text{display:none}.ghost .hit{fill:transparent}
 .warm .ghost{opacity:.5}.warm .ghost *{fill:#dd8658}.warm .ghost .k{fill:none;stroke:#dd8658}.warm .ghost .hit{fill:transparent}
 .light .ghost{opacity:.3}.light .ghost *{fill:#fff}.light .ghost .k{fill:none;stroke:#fff}.light .ghost .hit{fill:transparent}
+.dim{opacity:.2}.dim *{fill:#10203f;stroke:none}.dim .k{fill:none;stroke:#10203f}
 .it{transform-box:fill-box;transform-origin:50% 90%;cursor:pointer;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -54,10 +55,10 @@ svg{display:block;overflow:visible}
 #land{position:absolute;inset:0;width:100%;height:100%}
 #top h1{position:absolute;margin:0;left:max(16px,calc(50% - 520px));bottom:14%;width:min(49%,370px);filter:drop-shadow(0 4px 0 rgba(18,34,80,.35))}
 #hi{position:absolute;right:max(10px,calc(50% - 500px));bottom:-14px;width:clamp(118px,29vw,190px)}
-.rug{position:relative;width:min(100% - 20px,1080px);margin:-16px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;padding:10px 8px 20px;background:var(--red);border:20px solid var(--red);border-image:var(--orn) 20 round;box-shadow:0 8px 0 rgba(20,30,20,.28)}
-.rug.two{margin-top:0;background:#1d4f8f;border-color:#1d4f8f;border-image:var(--orn2) 20 round}
-.sign{position:relative;z-index:1;width:max-content;max-width:calc(100% - 40px);margin:44px auto -14px;padding:5px 24px 8px;border-radius:14px;background:#fff8e8;color:#1d4f8f;font-weight:900;font-size:clamp(23px,6.4vw,32px);line-height:1.15;transform:rotate(-1.5deg);box-shadow:0 4px 0 rgba(10,30,60,.45)}
-.rug.two .cell{box-shadow:0 0 0 3px #ffe7ae,0 6px 0 3px rgba(6,20,50,.4)}.rug.two .cell b{box-shadow:0 3px 0 rgba(6,20,50,.5)}
+.rug{position:relative;width:min(100% - 20px,1080px);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;padding:10px 8px 20px;background:var(--red);border:20px solid var(--red);border-image:var(--orn) 20 round;box-shadow:0 8px 0 rgba(20,30,20,.28)}
+.rug.first{margin-top:-16px}.rug.two{background:#1d4f8f;border-color:#1d4f8f;border-image:var(--orn2) 20 round}.rug.r3{background:#5a2c78;border-color:#5a2c78;border-image:var(--orn3) 20 round}
+.sign{position:relative;z-index:1;width:max-content;max-width:calc(100% - 40px);margin:44px auto -14px;padding:5px 24px 8px;border-radius:14px;background:#fff8e8;color:#1d4f8f;font-weight:900;font-size:clamp(23px,6.4vw,32px);line-height:1.15;transform:rotate(-1.5deg);box-shadow:0 4px 0 rgba(10,30,60,.45)}.sign.first{margin-top:-30px}#sign1{color:#b22d27}#sign3{color:#5a2c78}
+.rug.two .cell,.rug.r3 .cell{box-shadow:0 0 0 3px #ffe7ae,0 6px 0 3px rgba(6,10,50,.4)}.rug.two .cell b,.rug.r3 .cell b{box-shadow:0 3px 0 rgba(6,10,50,.5)}
 .cell{position:relative;display:block;aspect-ratio:4/3;border-radius:9px;background:var(--sky);box-shadow:0 0 0 3px #ffe7ae,0 6px 0 3px rgba(60,8,8,.35)}
 .cell svg{width:100%;height:100%;border-radius:9px;overflow:hidden}
 .cell b{position:absolute;z-index:1;left:50%;bottom:-14px;transform:translateX(-50%);padding:2px 12px 4px;border-radius:9px;background:#fff8e8;color:#2a2140;font-weight:800;font-size:clamp(15px,4vw,19px);line-height:1.25;white-space:nowrap;box-shadow:0 3px 0 rgba(60,8,8,.45)}
@@ -82,11 +83,14 @@ svg{display:block;overflow:visible}
 </style>
 <main id="home">
   <header id="top"><svg id="land" aria-hidden="true"></svg><h1 aria-label="Миний ширдэг"><svg viewBox="0 0 470 222" aria-hidden="true"><g class="w" font-family="Rubik,sans-serif" font-weight="900" font-size="112" fill="#fffaf0" stroke="#d63d2e" style="stroke-width:5;stroke-dasharray:2.2 7.6"><text x="4" y="92" textLength="352" lengthAdjust="spacingAndGlyphs">Миний</text><text x="4" y="198" textLength="452" lengthAdjust="spacingAndGlyphs">ширдэг</text></g></svg></h1><div id="hi" aria-hidden="true"></div></header>
-  <section class="rug" id="rug"></section>
+  <h2 class="sign" id="sign1" hidden>Эхний үгс</h2>
+  <section class="rug" id="rug1"></section>
   <nav id="more"><button id="raceB"></button><button id="mixB"></button><button id="grown"></button><button id="resetB"></button></nav>
   <aside id="note" hidden></aside>
-  <h2 class="sign">Өдөр тутам</h2>
+  <h2 class="sign" id="sign2">Өдөр тутам</h2>
   <section class="rug two" id="rug2"></section>
+  <h2 class="sign" id="sign3">Мундаг хүүхдэд</h2>
+  <section class="rug r3" id="rug3"></section>
 </main>
 
 <style>
@@ -181,11 +185,12 @@ dialog section{padding:20px 18px 4px}dialog p{margin:0 0 12px;max-width:60ch}
 <dialog id="reset" lang="en"></dialog>
 <dialog id="rec" lang="en"><div><div class="tophead"><span id="rno"></span><button class="x" id="rx"></button></div><div class="mid" id="rmid"></div><div><div id="ring"></div><div id="rst" role="status"></div></div><div class="row"><button id="rag"></button><button id="rsk"></button></div></div></dialog>
 
-<script src="art.js?v=e1e67f91"></script>
+<script src="art.js?v=cb5ce6ff"></script>
 <script src="art-days.js?v=4e4c2af7"></script>
-<script src="words.js?v=1006fb0d"></script>
-<script src="voice.js?v=36246415"></script>
-<script src="game.js?v=a2da28c1"></script>
+<script src="art-more.js?v=bbf328f3"></script>
+<script src="words.js?v=88ac1708"></script>
+<script src="voice.js?v=6f835da6"></script>
+<script src="game.js?v=cc16a544"></script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === '127.0.0.1') navigator.serviceWorker.register('sw.js').catch(() => { });</script>
 </body>
 </html>
